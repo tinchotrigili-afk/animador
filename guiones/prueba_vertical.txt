@@ -1,0 +1,14 @@
+# Guion de prueba: formato vertical con subtitulos y voz rapida.
+estilo: palitos
+formato: vertical
+subtitulos: si
+ritmo: rapido
+fondo: cielo
+personaje: Nara | marron | | centro | voz=elena | genero=mujer | pelo=castano
+titulo: Cómo se hace un video vertical
+Nara: Hola. Hoy armamos un video para el celular en un minuto.
+muestra: cohete | El truco es simple: una idea y un objeto que la explique.
+Nara (feliz): Y los subtitulos hacen que nadie se pierda lo que decís.
+emocion: Nara | sorpresa | Con el formato vertical, todo entra en pantalla.
+mueve: cohete subir | Así de rápido queda listo para publicar.
+fin: Nos vemos en el próximo.

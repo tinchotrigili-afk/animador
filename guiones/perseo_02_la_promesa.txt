@@ -1,0 +1,20 @@
+# SAGA DE PERSEO - Episodio 2: La promesa
+estilo: palitos
+fondo: palacio
+personaje: Perseo | marron | alas | izquierda | voz=tomas | genero=hombre | pelo=negro
+personaje: Polidectes | negra | | derecha | voz=jorge | genero=hombre | pelo=gris
+personaje: Dánae | marron | | centro | voz=elena | genero=mujer | pelo=castano
+titulo: Perseo, episodio 2: La promesa
+narra: Perseo creció en la isla de Serifos, donde gobernaba el rey Polidectes.
+Polidectes (feliz): Dánae es muy hermosa y quiero casarme con ella. Y tú, Perseo, no te metas.
+emocion: Perseo | enojado | ¡Ni lo sueñes! Mi madre no se casa con nadie que ella no quiera.
+Dánae (miedo): Tranquilo, hijo. Polidectes es un rey poderoso y puede hacernos mucho daño.
+narra: Entonces el rey inventó un plan. Organizó un gran banquete y pidió un caballo a cada invitado.
+Polidectes: Todos me trajeron un caballo. Perseo, ¿dónde está tu regalo para tu rey?
+Perseo (verguenza): Soy pobre y no tengo ningún caballo, pero te traeré lo que me pidas.
+Polidectes (risa): ¿Lo que yo te pida? Entonces tráeme la cabeza de Medusa, la Gorgona.
+muestra: medusa
+narra: Medusa tenía serpientes en lugar de cabello, y quien la miraba a los ojos se convertía en piedra.
+Perseo: Prometí que lo haría, y un héroe siempre cumple su palabra. Iré a buscarla.
+Dánae (triste): Ten mucho cuidado, mi niño. Que los dioses te protejan en este viaje.
+fin: Perseo | Voy a necesitar la ayuda de los dioses. ¡Que empiece la aventura!

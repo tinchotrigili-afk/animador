@@ -1,0 +1,23 @@
+# SAGA DE PERSEO - Episodio 6: El regreso
+estilo: palitos
+fondo: palacio
+personaje: Perseo | marron | alas | izquierda | voz=tomas | genero=hombre | pelo=negro
+personaje: Polidectes | negra | | derecha | voz=jorge | genero=hombre | pelo=gris
+personaje: Dánae | marron | | centro | voz=elena | genero=mujer | pelo=castano
+titulo: Perseo, episodio 6: El regreso
+narra: Perseo volvió a Serifos y descubrió que Polidectes seguía molestando a su madre.
+Dánae (feliz): Hijo, el rey no me dejó en paz y tuve que esconderme. Qué alegría que hayas vuelto.
+Perseo: Rey Polidectes, cumplí mi promesa. Traje lo que me pediste.
+Polidectes (enojado): No te creo. Es imposible que hayas vencido a Medusa. ¡Estás mintiendo!
+Perseo: Entonces míralo con tus propios ojos. Mis amigos, cierren los suyos.
+muestra: medusa
+emocion: Polidectes | miedo | ¿Qué es eso? ¡No...!
+petrifica: Polidectes
+narra: Polidectes se convirtió en piedra, y Dictis, el pescador bondadoso, fue nombrado nuevo rey.
+limpia:
+muestra: sandalias
+muestra: espada
+narra: Perseo devolvió a Hermes las sandalias, la espada y el casco, y entregó la cabeza de Medusa a Atenea, que la puso en su escudo.
+limpia:
+narra: Años después, en unos juegos, un disco lanzado por Perseo golpeó por accidente a su abuelo Acrisio. La profecía se cumplió.
+fin: Perseo | Así termina esta historia: un héroe que cumplió su promesa y fundó la ciudad de Micenas.

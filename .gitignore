@@ -1,0 +1,23 @@
+.env
+.env.txt
+memoria.db
+trabajo/
+trabajo_audio/
+salidas/
+media/
+clips/
+__pycache__/
+*.pyc
+
+# Generados (no subir)
+trabajo_h/
+trabajo_m/
+salidas_h/
+salidas_m/
+proyectos/
+fondos_ia/
+animador/trabajo/
+animador/salidas/
+animador/proyectos/
+animador/fondos_ia/
+animador/guiones/

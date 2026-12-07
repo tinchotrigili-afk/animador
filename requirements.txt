@@ -1,0 +1,6 @@
+# Necesita ademas FFmpeg en el PATH (ffmpeg y ffprobe).
+manim==0.22.1
+google-genai==3.6.1
+edge-tts==7.4.2
+python-dotenv==1.2.4
+anthropic            # solo si PROVEEDOR=anthropic

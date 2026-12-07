@@ -1,0 +1,12 @@
+estilo: anime
+formato: vertical
+animacion: zoom
+transicion: circulo
+personaje: Nara | marron | | centro | voz=elena | genero=mujer | pelo=castano
+titulo: Prueba de motor
+narra: Probamos el pelo nuevo y las animaciones nuevas.
+Nara: Hola, mira como entro.
+muestra: medusa | Una medusa con serpientes de verdad.
+fondo: noche
+Nara (sorpresa): Y ahora cambio de escena con un circulo.
+fin: Nos vemos en la proxima.

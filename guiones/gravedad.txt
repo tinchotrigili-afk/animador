@@ -1,0 +1,18 @@
+# Guion de ejemplo. Una instruccion por linea.
+# Instrucciones: titulo, color, dice, muestra, mueve, salta, sorpresa, limpia, fin
+titulo: Cómo funciona la gravedad
+color: #4D96FF
+dice: ¡Hola! Soy Leo, y hoy te explico por qué todo cae al suelo.
+muestra: manzana | Mirá esta manzana. Si la suelto, ¿qué va a pasar?
+mueve: manzana caer | ¡Cae! Algo invisible la tira hacia abajo. Eso se llama gravedad.
+sorpresa: ¡Una fuerza que no se ve, pero siempre está!
+limpia:
+muestra: tierra | La Tierra es enorme y tiene muchísima masa, por eso atrae todo hacia su centro.
+mueve: tierra latir | Cuanta más masa tiene un objeto, más fuerte es su atracción.
+muestra: luna | La Luna también cae hacia la Tierra, pero va tan rápido de costado que nunca la alcanza.
+mueve: luna orbitar | Por eso da vueltas y vueltas. A eso le decimos órbita.
+limpia:
+muestra: cohete | Para escapar de la gravedad hace falta un cohete muy potente.
+mueve: cohete subir | Y cuanto más lejos de la Tierra, más débil es su tirón.
+salta: ¡Resumiendo!
+fin: La gravedad es la fuerza con la que la masa atrae a la masa. ¡Gracias por mirar!

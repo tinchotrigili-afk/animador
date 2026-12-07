@@ -1,0 +1,25 @@
+# SAGA DE PERSEO - Episodio 4: Medusa
+estilo: palitos
+fondo: cueva
+personaje: Perseo | marron | alas | | voz=tomas | genero=hombre | pelo=negro
+titulo: Perseo, episodio 4: Medusa
+narra: Medusa era una Gorgona. Tenía serpientes en lugar de cabello y su mirada convertía en piedra.
+muestra: medusa
+Perseo (pensando): Volaré hasta su isla con las sandalias aladas, y con el casco ella no me verá llegar.
+limpia:
+narra: Llegó mientras Medusa dormía. Se acercó caminando hacia atrás, mirando solo el reflejo del escudo.
+muestra: escudo
+emocion: Perseo | miedo | Si la miro de frente me volveré piedra. Con el reflejo puedo apuntar sin ningún peligro.
+mueve: escudo brillar
+limpia:
+muestra: espada
+mueve: espada girar | ¡Ahora! Un solo golpe con la espada curva, y Medusa ya no volverá a asustar a nadie.
+limpia:
+narra: De la sangre de Medusa nacieron Pegaso, el caballo con alas, y el gigante Crisaor.
+muestra: alas
+mueve: alas subir
+limpia:
+muestra: bolsa
+narra: Perseo guardó la cabeza en la bolsa mágica. Las hermanas de Medusa lo persiguieron, pero no podían verlo.
+Perseo (risa): Invisible y volando, nadie me va a atrapar. Ahora debo regresar a casa.
+fin: Perseo | Tengo la cabeza de Medusa, pero el viaje de regreso apenas comienza.

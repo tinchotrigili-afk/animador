@@ -1,0 +1,20 @@
+estilo: palitos
+formato: vertical
+subtitulos: si
+ritmo: normal
+fondo: ciudad
+personaje: Mateo | clara | casco | derecha | voz=jorge | genero=hombre | pelo=rojo | ropa=moderna | traje=rojo
+personaje: Leo | clara | | izquierda | voz=tomas | genero=hombre | pelo=negro | ropa=moderna | traje=azul
+titulo: El Desafio Vertical
+narra: Mateo descubrio que su mundo ahora era completamente vertical y decidio escalar hasta lo mas alto.
+Mateo (pensando): El espacio arriba es muy estrecho, pero si me esfuerzo lograre tocar las estrellas hoy mismo.
+Leo (sorpresa): ¡Espere compadre! Si saltas demasiado alto en este formato vertical te vas a salir de la pantalla.
+muestra: cohete | Mateo quiere subir volando al cielo | Mateo
+mueve: cohete subir | ¡Alla voy directo hacia la cima sin mirar atras! | Mateo
+limpia:
+fondo: cielo | barrido
+emocion: Mateo | feliz | ¡Lo logre, estoy flotando en lo mas alto de las nubes!
+pausa: 0.6
+sorpresa: Leo | ¡Cuidado con el borde superior de la pantalla que te vas a caer!
+impacto: ¡ZAS! | Mateo
+fin: Mateo | Recuerden amigos, en el formato vertical el unico camino posible es siempre ir hacia arriba.

@@ -1,0 +1,18 @@
+# Guion generado por el guionista local (sin IA). Editable a mano.
+estilo: palitos
+formato: vertical
+subtitulos: si
+ritmo: normal
+duracion_minima: 18
+fondo: mar
+personaje: Bruno | marron | | centro | voz=jorge | genero=hombre | pelo=gris
+titulo: Por qué hay mareas
+narra: Hoy te explico por qué hay mareas, en menos de un minuto.
+Bruno: Vamos a verlo por partes.
+muestra: nube | El agua parece quieta, pero está en movimiento todo el tiempo.
+Bruno (sorpresa): La Luna tira de ella y arma las mareas dos veces por día.
+mueve: nube flotar | Lo que sube siempre vuelve a bajar: el agua regresa a su lugar.
+limpia:
+muestra: tierra | Entender ese vaivén es la mitad del asunto.
+Bruno (feliz): Y eso es lo importante de por qué hay mareas.
+fin: Si te sirvió, seguime para la próxima.

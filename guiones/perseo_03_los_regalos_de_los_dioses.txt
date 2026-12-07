@@ -1,0 +1,26 @@
+# SAGA DE PERSEO - Episodio 3: Los regalos de los dioses
+estilo: palitos
+fondo: cielo
+personaje: Perseo | marron | alas | izquierda | voz=tomas | genero=hombre | pelo=negro
+personaje: Atenea | clara | | derecha | voz=elena | genero=mujer | pelo=rubio
+personaje: Hermes | negra | | centro | voz=jorge | genero=hombre | pelo=castano
+titulo: Perseo, episodio 3: Los regalos de los dioses
+narra: Perseo no podía vencer a Medusa solo. Por suerte, dos dioses decidieron ayudarlo.
+Atenea (feliz): Soy Atenea, diosa de la sabiduría. Toma mi escudo pulido: brilla tanto que sirve como espejo.
+muestra: escudo
+Atenea: Mira a Medusa solo en el reflejo, nunca de frente, o te convertirás en piedra.
+limpia:
+Hermes: Yo soy Hermes, el mensajero de los dioses. Te presto mis sandalias aladas para volar.
+muestra: sandalias
+mueve: espada brillar | Y también esta espada curva, que corta cualquier cosa. | Hermes
+Perseo (pensando): Gracias, dioses. Pero todavía no sé dónde vive Medusa ni cómo escapar de ella.
+limpia:
+fondo: cueva
+muestra: ojo
+narra: Los dioses lo llevaron hasta las Greas, tres hermanas ancianas que compartían un solo ojo.
+Perseo (feliz): Cuando se pasen el ojo entre ustedes, me lo quedo. Se los devolveré si me dicen dónde están las ninfas.
+narra: Las ninfas le regalaron un casco que vuelve invisible y una bolsa mágica para guardar la cabeza de Medusa.
+limpia:
+muestra: casco
+muestra: bolsa
+fin: Perseo | Con todos estos regalos, ya estoy listo. ¡Medusa, allá voy!

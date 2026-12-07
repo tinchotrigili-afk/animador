@@ -1,0 +1,23 @@
+# SAGA DE PERSEO - Episodio 5: Andrómeda
+estilo: palitos
+fondo: costa
+personaje: Perseo | marron | alas | izquierda | voz=tomas | genero=hombre | pelo=negro
+personaje: Andrómeda | marron | | derecha | voz=elena | genero=mujer | pelo=negro
+personaje: Cefeo | clara | | centro | voz=jorge | genero=hombre | pelo=gris
+titulo: Perseo, episodio 5: Andrómeda
+narra: Volando de regreso, Perseo vio a una joven encadenada a una roca junto al mar.
+Andrómeda (triste): Soy Andrómeda, hija de los reyes de Etiopía. Mi madre dijo que yo era más bella que las Nereidas.
+muestra: monstruo
+narra: Poseidón se enojó y envió un monstruo marino. El oráculo pidió entregarle a Andrómeda para salvar al reino.
+Perseo (feliz): Yo detendré al monstruo, pero a cambio quiero casarme con Andrómeda, si ella está de acuerdo.
+Cefeo (feliz): Si salvas a mi hija, Perseo, serás recibido como un hijo en nuestra casa.
+mueve: monstruo temblar | ¡Monstruo! Mira lo que traigo en mi bolsa. | Perseo
+narra: Según algunas versiones, Perseo mostró la cabeza de Medusa y el monstruo se convirtió en piedra.
+mueve: monstruo desaparecer
+muestra: piedra
+Andrómeda (risa): ¡Estoy libre! Gracias, Perseo. Será un honor casarme contigo.
+limpia:
+fondo: noche
+muestra: estrella
+narra: Con el tiempo, Perseo y Andrómeda aparecieron en el cielo como constelaciones, junto a sus padres y al monstruo.
+fin: Perseo | Pero todavía me espera mi madre en Serifos. ¡Hay que volver y cumplir la promesa!

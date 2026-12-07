@@ -1,0 +1,26 @@
+# SAGA DE PERSEO - Episodio 1: El cofre en el mar
+estilo: palitos
+fondo: palacio
+personaje: Acrisio | clara | | izquierda | voz=jorge | genero=hombre | pelo=gris
+personaje: Dánae | marron | | derecha | voz=elena | genero=mujer | pelo=castano
+personaje: Dictis | negra | | centro | voz=tomas | genero=hombre | pelo=negro
+titulo: Perseo, episodio 1: El cofre en el mar
+narra: Hace mucho tiempo, en la ciudad griega de Argos, reinaba un rey llamado Acrisio.
+Acrisio (miedo): Un oráculo me advirtió que el hijo de mi hija Dánae algún día acabará conmigo.
+Dánae (triste): Padre, yo no he hecho nada malo. Por favor, no me encierres lejos de todos.
+emocion: Acrisio | enojado | Tengo miedo, Dánae. Te encerraré en una torre de bronce para que nadie te visite.
+muestra: rayo
+narra: Pero Zeus, el rey de los dioses, llegó hasta ella convertido en una lluvia dorada.
+Dánae (feliz): Tuve un hijo hermoso y fuerte. Se llama Perseo, y es hijo del mismísimo Zeus.
+limpia:
+Acrisio (pensando): No puedo matar a mi propia familia, pero tampoco puedo dejarlos aquí. Los lanzaré al mar.
+fondo: mar
+muestra: cofre
+mueve: cofre flotar | Aguanta, Perseo. El mar nos arrastra, pero Zeus nos va a cuidar. | Dánae
+sale: Acrisio | izquierda
+limpia:
+fondo: costa
+entra: Dictis | centro
+Dictis (sorpresa): Soy Dictis, pescador de la isla de Serifos. ¡Mi red encontró un cofre con una mujer y un bebé!
+Dánae (feliz): Gracias por rescatarnos. No tenemos nada, pero queremos empezar una vida nueva aquí.
+fin: Dictis | Sean bienvenidos. Aquí el pequeño Perseo crecerá fuerte y valiente, y vivirá muchas aventuras.

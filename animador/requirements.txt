@@ -1,0 +1,5 @@
+manim
+google-genai
+anthropic
+edge-tts
+python-dotenv

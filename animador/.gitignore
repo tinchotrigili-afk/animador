@@ -1,0 +1,5 @@
+.env
+memoria.db
+trabajo/
+salidas/
+__pycache__/

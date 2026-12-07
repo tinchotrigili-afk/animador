@@ -1,0 +1,28 @@
+
+=== RESULTADOS DE VERIFICACION ===
+OK    solo 2D (sin z, sin ThreeDScene)
+OK    copy() de grupos anidados
+OK    vestimentas y generos
+OK    9 fondos animados
+OK    updater de escena (add/remove_updater)
+OK    temblor de camara (save_state/Restore)
+OK    emociones e iconos
+OK    hablar / mirar / parpadear
+OK    caminar con polvo
+OK    saltar (squash & stretch)
+OK    saludar (Rotate)
+FALLO embestida (lineas de velocidad)  ->  AssertionError: no recupero la altura tras la embestida
+OK    pose de poder (aura)
+OK    petrificar
+OK    golpe + onomatopeya
+OK    greca griega
+OK    velo y texto en negrita
+OK    encuadre 2D (escala + traslacion)
+OK    camara que acompana (updater de escena)
+OK    poses clave (rotacion real)
+OK    hablar con enfasis
+OK    transicion en barrido
+OK    sonidos enganchados a las acciones
+OK    ritmo variable
+
+23 de 24 pruebas OK

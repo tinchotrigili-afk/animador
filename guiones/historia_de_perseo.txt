@@ -1,0 +1,19 @@
+# Guion generado por el guionista local (sin IA). Editable a mano.
+# Fuente: https://es.wikipedia.org/wiki/Perseo
+estilo: anime
+formato: vertical
+subtitulos: si
+ritmo: normal
+duracion_minima: 18
+fondo: templo
+personaje: Tomi | clara | | centro | voz=tomas | genero=hombre | pelo=negro
+titulo: Historia de perseo
+narra: Historia de perseo: parece complicado, pero no lo es tanto.
+Tomi: Vamos a verlo por partes.
+muestra: medusa | Perseo es un semidiós y héroe de la mitología griega, hijo de Zeus y de la mortal Dánae.
+Tomi (sorpresa): Es especialmente conocido por matar a Medusa y salvar a Andrómeda.
+mueve: medusa girar | La tradición también le atribuía la fundación de Micenas.
+limpia:
+muestra: espada | Su recuerdo aún permanece a día de hoy pues se dice que fue catasterizado en los cielos como la constelación.
+Tomi (feliz): Y eso es lo importante de historia de perseo.
+fin: Si te sirvió, seguime para la próxima.

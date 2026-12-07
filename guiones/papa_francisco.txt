@@ -1,0 +1,36 @@
+# Guion de historia generado por el guionista local (sin IA). Editable a mano.
+# La charla entre los personajes es inventada: sirve para contar la historia, no es una cita real.
+# Fuente de los hechos: https://es.wikipedia.org/wiki/Francisco_(papa)
+estilo: anime
+formato: vertical
+subtitulos: si
+ritmo: normal
+animacion: pop
+duracion_minima: 18
+fondo: iglesia
+personaje: Francisco | clara | | izquierda | voz=tomas | genero=hombre | pelo=negro | ropa=moderna | traje=blanco
+personaje: Duna | clara | | derecha | voz=dalia | genero=mujer | pelo=negro | ropa=moderna | traje=azul
+titulo: La historia del papa francisco
+narra: Te lo cuento como se cuenta una historia: con gente, con miedo y con una elección.
+plano: Francisco | medio
+narra: Así empieza la historia de Francisco. Y no empieza donde uno esperaría.
+muestra: libro | Las palabras pesan distinto cuando alguien las dice en voz alta. | Francisco
+plano: general
+Duna (sorpresa): ¿Y por qué hizo eso?
+Francisco: Porque había gente esperando del otro lado. Con eso alcanzaba.
+narra: Después, fue profesor de Literatura y Psicología en la escuela jesuita Inmaculada Concepción de Santa Fe.​​ En 1969 fue ordenado sacerdote.
+limpia:
+fondo: plaza | barrido
+muestra: paloma | Un símbolo simple para algo que casi nunca es simple: la paz. | Francisco
+limpia:
+imagen: C:\Users\tinch\Downloads\animador 3\animador\trabajo\fotos\francisco-papa-1.jpg | Y acá, lo que quedó de esos días. | Duna
+narra: Al tiempo, fue consagrado obispo el 27 de junio de 1992 en la catedral de Buenos Aires.
+Duna (pensando): ¿Nadie lo ayudó?
+Francisco (pensando): Al principio casi nadie. Y así, a los tumbos, igual siguió.
+limpia:
+muestra: cruz | Una marca chiquita que carga siglos de historias encima. | Francisco
+limpia:
+imagen: C:\Users\tinch\Downloads\animador 3\animador\trabajo\fotos\francisco-papa-2.jpg | Esta es la cara de la historia. | Duna
+pausa: 0.6
+narra: Lo que queda de esta historia no es la fecha. Es lo que hizo con lo que tenía.
+fin: Francisco | Y así, sin aplausos, cambió un poquito el mundo de los que estaban cerca.

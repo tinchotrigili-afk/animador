@@ -1,0 +1,21 @@
+estilo: palitos
+formato: vertical
+subtitulos: si
+ritmo: normal
+fondo: noche
+personaje: Perseo | clara | casco | izquierda | voz=tomas | genero=hombre | pelo=negro | ritmo=rapido | tono=grave
+personaje: Medusa | marron |  | derecha | voz=elena | genero=mujer | pelo=gris | ritmo=normal | tono=grave
+titulo: El mito de Perseo y la temible Medusa
+narra: El valiente Perseo emprendio un viaje imposible para derrotar a la criatura mas peligrosa del mundo.
+Perseo: Voy a cortar esa cabeza con mi espada brillante antes de que me convierta en piedra.
+camina: Perseo | derecha
+fondo: cueva | barrido
+narra: En el fondo de la oscura cueva aguardaba la temible mujer con serpientes en lugar de cabello.
+Medusa (enojado): Nadie puede mirar mis ojos directamente sin transformarse en una fria estatua de piedra hoy.
+pausa: 0.6
+muestra: espejo | Mira el reflejo para evitar su mirada mortal | Perseo
+salta: Perseo | ¡Ahora mismo terminara este terrible hechizo oscuro!
+pose: Perseo | ataque | ¡Toma esto!
+impacto: ¡ZAS! | Perseo
+limpia:
+fin: Perseo | La victoria pertenece siempre a quienes usan la inteligencia antes que la fuerza.
