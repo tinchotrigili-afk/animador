@@ -143,7 +143,7 @@ class Verificar(MovingCameraScene):
             velo = Rectangle(width=24, height=14, fill_color=BLACK, fill_opacity=0, stroke_width=0)
             self.add(velo)
             self.play(velo.animate.set_opacity(0.4), run_time=0.1)
-            t = Text("¡Ñandú! áéíóú", weight="BOLD")
+            t = Text("¡Ñandú! áéíóú", weight="BOLD", font="Arial")
             self.play(FadeIn(t), run_time=0.1)
 
         def t_plano_2d():

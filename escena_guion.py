@@ -505,7 +505,7 @@ class EscenaGuion(MovingCameraScene):
         dia = str(cfg.get("dia") or cfg.get("capítulo") or cfg.get("capitulo") or "").strip()
         if dia:
             etiqueta = Text(dia.upper(), font_size=28 if ANGOSTO else 38, color=WHITE,
-                            weight="BOLD")
+                            weight="BOLD", font="Arial")
             etiqueta.set_stroke(BLACK, 3)
             linea_izq = Line(LEFT * 0.34, RIGHT * 0.34, color=WHITE, stroke_width=4)
             linea_izq.next_to(etiqueta, LEFT, buff=0.20)
@@ -875,7 +875,7 @@ class EscenaGuion(MovingCameraScene):
             if not palabras:
                 return
             tam = 34 if ANGOSTO else 46
-            piezas = VGroup(*[Text(w, font_size=tam, color=color_trazo(), weight="BOLD") for w in palabras])
+            piezas = VGroup(*[Text(w, font_size=tam, color=color_trazo(), weight="BOLD", font="Arial") for w in palabras])
             piezas.arrange(RIGHT, buff=0.16)
             if piezas.width > W * 0.9:
                 piezas.scale(W * 0.9 / piezas.width)

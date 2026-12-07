@@ -542,7 +542,7 @@ def golpe(escena, sfx, centro, color="#FFE066"):
     """Impacto 2D: onda expansiva + onomatopeya que 'salta' con rebote y se desvanece."""
     anillo = Circle(radius=0.25, stroke_color=color, stroke_width=12, fill_opacity=0).move_to(centro)
     anillo.set_z_index(5)
-    t = Text(sfx, font_size=84, color=color, weight="BOLD")
+    t = Text(sfx, font_size=84, color=color, weight="BOLD", font="Arial")
     t.set_stroke(BLACK, 6)
     t.set_z_index(60)
     t.move_to(centro)
@@ -1022,9 +1022,9 @@ class Palitos(VGroup):
             return
         borde = dict(stroke_color=BLACK, stroke_width=3)
         if tipo == "exclamacion":
-            ic = Text("!", font_size=64, color="#E63946", weight="BOLD")
+            ic = Text("!", font_size=64, color="#E63946", weight="BOLD", font="Arial")
         elif tipo == "pregunta":
-            ic = Text("?", font_size=64, color="#3A86FF", weight="BOLD")
+            ic = Text("?", font_size=64, color="#3A86FF", weight="BOLD", font="Arial")
         elif tipo == "gota":
             ic = VGroup(Circle(radius=0.12, fill_color="#8ECAE6", fill_opacity=1, **borde),
                         Triangle(fill_color="#8ECAE6", fill_opacity=1, **borde).scale(0.11).shift(UP * 0.16))
