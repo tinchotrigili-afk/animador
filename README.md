@@ -74,6 +74,8 @@ renderizar con la opción 4.
   La fuente queda anotada como comentario.
 - La fuente se elige con `INVESTIGAR_PROVEEDOR=auto` (default: Tavily si hay, si no
   Wikipedia), `tavily` o `wikipedia`.
+- Con `TAVILY_API_KEY` en el `.env` se usa la API (lo más simple). Sin key se usa el CLI
+  `tvly` ya autenticado, que necesita el runtime de bun.
 - Objetos y escenario salen de `MUNDOS`: cada tema trae los suyos (una historia del papa usa
   iglesia/plaza + libro/paloma/cruz, no la espada y el escudo de Perseo).
 - `investigar.imagenes()` baja fotos reales del tema desde Wikimedia Commons (sin key) y el

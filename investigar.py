@@ -42,21 +42,44 @@ _TVLY = None
 
 
 def _tvly_path():
+    """Ruta al CLI tvly. Prefiere ~/.bun/bin (la instalacion buena) antes que el PATH,
+    porque un acceso directo roto en el PATH puede tapar el binario que funciona."""
     global _TVLY
     if _TVLY is not None:
         return _TVLY or None
-    candidato = ""
+    home = os.path.expanduser("~")
+    candidatos = [os.path.join(home, ".bun", "bin", "tvly.exe"),
+                  os.path.join(home, ".bun", "bin", "tvly")]
     try:
         import shutil as _sh
-        candidato = _sh.which("tvly") or ""
+        en_path = _sh.which("tvly")
+        if en_path:
+            candidatos.append(en_path)
     except Exception:
-        candidato = ""
-    if not candidato:
-        ruta = os.path.expanduser("~/.bun/bin/tvly")
-        if os.path.isfile(ruta):
-            candidato = ruta
-    _TVLY = candidato
-    return candidato or None
+        pass
+    for c in candidatos:
+        if c and os.path.isfile(c):
+            _TVLY = c
+            return c
+    _TVLY = ""
+    return None
+
+
+def _bun_dirs():
+    """Carpetas donde puede estar el runtime de bun (el CLI tvly lo necesita)."""
+    dirs = []
+    f = os.getenv("FREEBUFF_BUN", "")
+    if f:
+        dirs.append(os.path.dirname(f))
+    try:
+        import shutil as _sh
+        en_path = _sh.which("bun")
+        if en_path:
+            dirs.append(os.path.dirname(en_path))
+    except Exception:
+        pass
+    dirs.append(os.path.join(os.path.expanduser("~"), ".bun", "bin"))
+    return [d for d in dict.fromkeys(dirs) if d and os.path.isdir(d)]
 
 
 def tavily_disponible():
@@ -89,10 +112,15 @@ def _tavily(consulta, max_results=6):
         cli = _tvly_path()
         if cli:
             try:
+                # el CLI es un binario de bun: le damos su carpeta en el PATH para que
+                # encuentre el runtime aunque la terminal no tenga ~/.bun/bin configurado.
+                entorno = dict(os.environ)
+                previos = [os.path.dirname(cli)] + _bun_dirs()
+                entorno["PATH"] = os.pathsep.join(previos + [entorno.get("PATH", "")])
                 r = subprocess.run([cli, "search", consulta, "--json", "--max-results",
                                     str(max_results)],
                                    capture_output=True, text=True, timeout=90,
-                                   encoding="utf-8", errors="replace")
+                                   encoding="utf-8", errors="replace", env=entorno)
                 salida = (r.stdout or "").strip()
                 i = salida.find("{")
                 if i >= 0:
