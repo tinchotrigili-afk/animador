@@ -25,7 +25,8 @@ import proyectos       # noqa: E402
 
 PUERTO = 8765
 ESTADO = {"fase": "listo", "log": [], "video": None, "proyecto": None,
-          "error": None, "inicio": None, "segundos": 0.0, "opciones": {}}
+          "error": None, "inicio": None, "segundos": 0.0, "duracion_video": None,
+          "opciones": {}}
 _LOCK = threading.Lock()
 
 
@@ -50,7 +51,8 @@ class _Consola(io.TextIOBase):
 def _producir(opciones):
     with _LOCK:
         ESTADO.update(fase="generando", error=None, video=None, proyecto=None,
-                      log=[], inicio=time.time(), segundos=0.0, opciones=opciones)
+                      log=[], inicio=time.time(), segundos=0.0, duracion_video=None,
+                      opciones=opciones)
     try:
         with contextlib.redirect_stdout(_Consola()):
             video, carpeta = agente.producir(
@@ -63,13 +65,22 @@ def _producir(opciones):
                 planos_emocion=bool(opciones.get("planos", True)),
                 subtitulos_estilo=opciones.get("subtitulos_estilo") or None,
                 paleta=opciones.get("paleta") or None)
+        dur = None
+        try:
+            vpath = carpeta / "video.mp4"
+            if vpath.is_file():
+                dur = round(motor.duracion(vpath), 1)
+        except Exception:
+            dur = None
         with _LOCK:
             ESTADO.update(fase="listo", video=f"/media/{carpeta.name}/video.mp4",
-                          proyecto=carpeta.name, segundos=round(time.time() - ESTADO["inicio"], 1))
+                          proyecto=carpeta.name, segundos=round(time.time() - ESTADO["inicio"], 1),
+                          duracion_video=dur)
     except Exception as e:                                # el error se muestra tal cual
         with _LOCK:
             ESTADO.update(fase="error", error=str(e)[-900:],
-                          segundos=round(time.time() - ESTADO["inicio"], 1))
+                          segundos=round(time.time() - ESTADO["inicio"], 1),
+                          duracion_video=None)
 
 
 PAGINA = """<!doctype html>
@@ -99,6 +110,13 @@ button:disabled{opacity:.5;cursor:progress}
 .punto{width:9px;height:9px;border-radius:50%;background:var(--suave)}
 .punto.generando{background:var(--acc);animation:pulso 1.2s infinite}
 .punto.listo{background:var(--ok)} .punto.error{background:var(--mal)}
+.progreso{height:6px;background:#0d0f14;border:1px solid var(--linea);border-radius:999px;
+  overflow:hidden;margin:8px 0 4px;display:none}
+.progreso.activo{display:block}
+.progreso .barra{height:100%;width:30%;background:linear-gradient(90deg,var(--acc),#ffe8a3);
+  border-radius:999px;animation:deslizar 1.4s ease-in-out infinite}
+@keyframes deslizar{0%{transform:translateX(-100%)}100%{transform:translateX(400%)}}
+.tiempo{font-size:12px;color:var(--suave);text-align:right;margin-bottom:6px}
 @keyframes pulso{50%{opacity:.3}}
 video{width:100%;max-height:62vh;border-radius:12px;background:#000;display:none}
 pre{background:#0b0d11;border:1px solid var(--linea);border-radius:10px;padding:12px;height:230px;
@@ -162,9 +180,12 @@ pre{background:#0b0d11;border:1px solid var(--linea);border-radius:10px;padding:
   </div>
   <label><input type="checkbox" id="internet" checked style="width:auto;margin-right:8px">Buscar datos reales en Wikipedia</label>
   <button id="b">Generar video</button>
+  <button id="reset" type="button" style="background:#262b36;color:var(--txt);margin-top:8px">Nuevo / limpiar</button>
  </form>
  <section class="card">
   <div class="estado"><span id="p" class="punto listo"></span><span id="t">Listo para generar</span></div>
+  <div class="progreso" id="prog"><div class="barra"></div></div>
+  <div class="tiempo" id="tiempo"></div>
   <video id="v" controls playsinline></video>
   <div class="dl" id="dl"></div>
   <div class="err" id="e"></div>
@@ -182,16 +203,24 @@ pre{background:#0b0d11;border:1px solid var(--linea);border-radius:10px;padding:
 <script>
 const $ = id => document.getElementById(id);
 let ocupado = false;
+function fmtSeg(x){ x = Math.max(0, Math.round(x||0)); const m = Math.floor(x/60); const ss = x % 60; return m + ':' + (ss<10?'0':'') + ss; }
 async function estado(){
   const r = await fetch('/api/estado'); const s = await r.json();
   $('p').className = 'punto ' + s.fase;
-  $('t').textContent = s.fase === 'generando' ? 'Generando… ' + Math.round(s.segundos) + ' s'
-      : s.fase === 'error' ? 'Falló el render' : s.video ? 'Video listo' : 'Listo para generar';
+  const prog = $('prog');
+  if (s.fase === 'generando'){ prog.classList.add('activo');
+    $('t').textContent = 'Generando… ' + fmtSeg(s.segundos);
+    $('tiempo').textContent = 'Tiempo transcurrido: ' + fmtSeg(s.segundos);
+  } else { prog.classList.remove('activo');
+    $('tiempo').textContent = s.duracion_video ? 'Duración del video: ' + fmtSeg(s.duracion_video) : '';
+    $('t').textContent = s.fase === 'error' ? 'Falló el render' : s.video ? 'Video listo' : 'Listo para generar';
+  }
   $('log').textContent = s.log.join('\\n') || 'Acá va el progreso del render.';
   $('log').scrollTop = $('log').scrollHeight;
   $('e').textContent = s.error || '';
   if (s.video && $('v').dataset.src !== s.video){
     $('v').dataset.src = s.video; $('v').src = s.video; $('v').style.display = 'block';
+    $('v').autoplay = true;
     $('dl').style.display = 'block';
     $('dl').innerHTML = '<a href="' + s.video + '" download>Descargar video.mp4</a> · ' +
                         '<a href="' + s.video.replace('video.mp4','video.srt') + '" download>subtítulos .srt</a> · ' +
@@ -220,6 +249,12 @@ async function historial(){
     '<li><a href="/media/' + x.id + '/video.mp4" target="_blank">' + x.idea + '</a> · ' +
     x.formato + ' · ' + x.fecha + '</li>').join('') + '</ul>' : '';
 }
+$('reset').onclick = () => {
+  $('v').style.display='none'; $('v').src=''; $('v').dataset.src='';
+  $('dl').style.display='none'; $('e').textContent='';
+  $('log').textContent='Acá va el progreso del render.';
+  $('tiempo').textContent='';
+};
 estado(); historial();
 setInterval(() => { estado(); if (!ocupado) historial(); }, 1000);
 </script></body></html>
