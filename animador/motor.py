@@ -347,7 +347,7 @@ def crear_animacion(ruta_guion, base, trabajo, salidas, con_voz=True, calidad="m
     print("  Renderizando con Manim (puede tardar unos minutos)...")
     r = subprocess.run(["manim", f"-q{calidad}", "escena_motor.py", "Escena",
                         "--media_dir", str(trabajo)],
-                       capture_output=True, text=True, timeout=3600, cwd=str(trabajo),
+                       capture_output=True, text=True, timeout=7200, cwd=str(trabajo),
                        env={**os.environ, "PYTHONPATH": str(trabajo)})
     videos = glob.glob(str(trabajo / "videos" / "escena_motor" / "*" / "Escena.mp4"))
     if r.returncode != 0 or not videos:

@@ -762,7 +762,7 @@ def crear_animacion(ruta_guion, base, trabajo, salidas, con_voz=True, calidad="m
     r = subprocess.run(["manim", "-r", f"{ancho},{alto}", "--fps", str(fps),
                         "escena_motor.py", "Escena", "--media_dir", str(trabajo)],
                        capture_output=True, text=True, encoding="utf-8", errors="replace",
-                       timeout=3600, cwd=str(trabajo),
+                       timeout=7200, cwd=str(trabajo),
                        env={**os.environ, "PYTHONPATH": str(trabajo),
                             "PYTHONIOENCODING": "utf-8"})
     videos = glob.glob(str(trabajo / "videos" / "escena_motor" / "*" / "Escena.mp4"))
