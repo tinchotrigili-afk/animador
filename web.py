@@ -178,7 +178,7 @@ pre{background:#0b0d11;border:1px solid var(--linea);border-radius:10px;padding:
      <option value="h">1080p</option></select></div>
    <div><label for="duracion">Duración mínima</label><input id="duracion" type="number" value="18" min="8" max="180"></div>
   </div>
-  <label><input type="checkbox" id="internet" checked style="width:auto;margin-right:8px">Buscar datos reales en Wikipedia</label>
+  <label><input type="checkbox" id="internet" checked style="width:auto;margin-right:8px">Buscar datos reales (Tavily / Wikipedia)</label>
   <button id="b">Generar video</button>
   <button id="reset" type="button" style="background:#262b36;color:var(--txt);margin-top:8px">Nuevo / limpiar</button>
  </form>

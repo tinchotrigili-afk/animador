@@ -32,7 +32,7 @@ hay que hacerlo en un servidor con Python (VPS/PC encendida), no en un hosting e
     --estilo    anime | palitos
     --calidad   b borrador 360p | l 480p | m 720p | h 1080p
     --duracion  duración mínima en segundos (8 a 180)
-    --sin-internet   no buscar en Wikipedia
+    --sin-internet   no buscar datos reales (Tavily / Wikipedia)
 
 ## Cada video es un proyecto
 
@@ -67,9 +67,13 @@ renderizar con la opción 4.
   presentación, dos escenas con objetos, una charla **inventada** entre el protagonista y un
   acompañante, un giro y una moraleja. Si la idea es una pregunta ("por qué…", "cómo…"),
   arma la explicación en cuatro beats.
-- `investigar.py` busca en Wikipedia (sin key, sin cuenta, sin tokens) y saca del **cuerpo
-  del artículo** los hechos que tienen fecha y verbo, en orden cronológico. Se usan dos como
-  puntos de la trama; el artículo no se copia. La fuente queda anotada como comentario.
+- `investigar.py` busca primero en **Tavily** (resúmenes listos para narrar; usa
+  `TAVILY_API_KEY` o el CLI `tvly` ya autenticado) y cae a **Wikipedia** si no está
+  configurado. De Wikipedia saca del **cuerpo del artículo** los hechos que tienen fecha y
+  verbo, en orden cronológico. Se usan dos como puntos de la trama; el artículo no se copia.
+  La fuente queda anotada como comentario.
+- La fuente se elige con `INVESTIGAR_PROVEEDOR=auto` (default: Tavily si hay, si no
+  Wikipedia), `tavily` o `wikipedia`.
 - Objetos y escenario salen de `MUNDOS`: cada tema trae los suyos (una historia del papa usa
   iglesia/plaza + libro/paloma/cruz, no la espada y el escudo de Perseo).
 - `investigar.imagenes()` baja fotos reales del tema desde Wikimedia Commons (sin key) y el

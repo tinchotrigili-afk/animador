@@ -513,7 +513,8 @@ formato: vertical           (horizontal para YouTube, vertical para Reels/TikTok
 subtitulos: si              (si: subtitulos sincronizados quemados, estilo redes; no: sin subtitulos)
 ritmo: normal              (normal, rapido o lento: velocidad de la voz del narrador)
 paleta: calida            (opcional: calida para arena/terracota; oscuro para yakuza/sumo; vacio = fria)
-dia: DÍA 8/15             (opcional: rotulo fijo arriba, como en las referencias)
+dia: DÍA 8/15             (opcional: rotulo fijo arriba, como en las referencias)
+
 fondo: (uno de: {", ".join(motor.FONDOS)})
 personaje: Nombre | tez | simbolo | lado | voz=elena | genero=mujer | pelo=castano | ritmo=rapido | tono=grave
    tez: clara, marron o negra. simbolo: SOLO el protagonista lleva uno (alas, casco, escudo o
@@ -534,7 +535,8 @@ muestra: objeto | frase | Nombre          mueve: objeto efecto | frase | Nombre
 limpia:
 pausa: 0.6                      (silencio dramatico; usala antes de un golpe o una revelacion)
 plano: Nombre | cerrado         (acerca el encuadre: medio, cerrado o rostro; 'plano: general' vuelve)
-pose: Nombre | ataque | frase   (poses: guardia, ataque, victoria, susto, empuje, sumo, celebracion, senalar, neutra)
+pose: Nombre | ataque | frase   (poses: guardia, ataque, victoria, susto, empuje, sumo, celebracion, senalar, neutra)
+
 embiste: Nombre | lado          poder: Nombre | frase          impacto: ¡ZAS! | Nombre
 fondo: lugar | barrido          (transiciones: fundido = tiempo, corte = accion, barrido = cambio de lugar)
 fin: Nombre | frase final
@@ -599,7 +601,7 @@ def buscar_datos(idea):
     r = input("  Buscar informacion en internet? (s/n, Enter = si) > ").strip().lower()
     if r in ("n", "no"):
         return None
-    print("  Buscando en Wikipedia...")
+    print(f"  Buscando informacion real ({investigar.proveedor()})...")
     datos = investigar.buscar(idea)
     if not datos:
         print("  No encontre nada (o no hay internet). Sigo con el guion de plantilla.")
@@ -639,7 +641,7 @@ def producir(idea, formato="vertical", estilo="anime", calidad=None, informarse=
     Lo usan el menu, la web local y el modo lote (una sola ruta de codigo para los tres)."""
     datos = None
     if informarse:
-        print("  Buscando informacion real en Wikipedia...")
+        print(f"  Buscando informacion real ({investigar.proveedor()})...")
         datos = investigar.buscar(idea)
         if datos:
             print(f"  Fuente: {datos['titulo']} - {datos.get('descripcion') or 'sin descripcion'}")

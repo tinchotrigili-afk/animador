@@ -4,8 +4,10 @@ Usa la API publica de Wikipedia en espanol. Si no hay internet o no encuentra na
 devuelve None y el guionista sigue con su plantilla de siempre.
 """
 import json
+import os
 import pathlib
 import re
+import subprocess
 import time
 import urllib.error
 import urllib.parse
@@ -27,6 +29,177 @@ VACIAS = {"la", "el", "los", "las", "un", "una", "unos", "unas", "de", "del", "a
           "ese", "esa", "aquel", "hace", "hacen", "sirve", "pasa"}
 
 _CACHE = {}
+
+# ---------------------------------------------------------------------------
+# Tavily (busqueda con resumenes en lenguaje natural) con respaldo a Wikipedia.
+# Se puede forzar con INVESTIGAR_PROVEEDOR=wikipedia | tavily | auto (default).
+# Si no hay TAVILY_API_KEY, se usa el CLI 'tvly' ya autenticado (~/.bun/bin/tvly).
+# ---------------------------------------------------------------------------
+PROVEEDOR_INVESTIGAR = os.getenv("INVESTIGAR_PROVEEDOR", "auto").strip().lower() or "auto"
+TAVILY_KEY = (os.getenv("TAVILY_API_KEY") or "").strip()
+TAVILY_URL = os.getenv("TAVILY_URL", "https://api.tavily.com/search")
+_TVLY = None
+
+
+def _tvly_path():
+    global _TVLY
+    if _TVLY is not None:
+        return _TVLY or None
+    candidato = ""
+    try:
+        import shutil as _sh
+        candidato = _sh.which("tvly") or ""
+    except Exception:
+        candidato = ""
+    if not candidato:
+        ruta = os.path.expanduser("~/.bun/bin/tvly")
+        if os.path.isfile(ruta):
+            candidato = ruta
+    _TVLY = candidato
+    return candidato or None
+
+
+def tavily_disponible():
+    return bool(TAVILY_KEY) or bool(_tvly_path())
+
+
+def proveedor():
+    """Que fuente se va a usar: 'tavily' o 'wikipedia'."""
+    if PROVEEDOR_INVESTIGAR == "wikipedia":
+        return "wikipedia"
+    return "tavily" if tavily_disponible() else "wikipedia"
+
+
+def _tavily(consulta, max_results=6):
+    """Consulta a Tavily por API key o por el CLI autenticado. Devuelve el JSON o None."""
+    datos = None
+    if TAVILY_KEY:
+        try:
+            cuerpo = json.dumps({"api_key": TAVILY_KEY, "query": consulta,
+                                 "search_depth": "basic", "include_answer": True,
+                                 "max_results": max_results}).encode("utf-8")
+            req = urllib.request.Request(TAVILY_URL, data=cuerpo,
+                                         headers={"Content-Type": "application/json",
+                                                  "User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=TIMEOUT * 2) as r:
+                datos = json.loads(r.read().decode("utf-8"))
+        except Exception:
+            datos = None
+    if not datos:
+        cli = _tvly_path()
+        if cli:
+            try:
+                r = subprocess.run([cli, "search", consulta, "--json", "--max-results",
+                                    str(max_results)],
+                                   capture_output=True, text=True, timeout=90,
+                                   encoding="utf-8", errors="replace")
+                salida = (r.stdout or "").strip()
+                i = salida.find("{")
+                if i >= 0:
+                    datos = json.loads(salida[i:])
+            except Exception:
+                datos = None
+    return datos or None
+
+
+def _limpio_tavily(texto):
+    """Saca marcas de la web (html, enlaces tipo "X (y)"), corchetes, markdown y parentesis)."""
+    t = str(texto or "")
+    t = re.sub(r"<[^>]+>", " ", t)              # etiquetas html
+    t = re.sub(r'\s*"[^"]*"\)', "", t)      # residual de enlaces: "Medusa (mitologia)")
+    t = re.sub(r"\[[^\]]*\]", "", t)        # [1], [editar]
+    t = re.sub(r"\s*\([^)]*\)", "", t)      # notas entre parentesis
+    t = re.sub(r"[#*_`>]+", " ", t)
+    t = re.sub(r"\s+([.,;:!?])", r"\1", t)   # espacio antes de puntuacion
+    t = re.sub(r"([.,;:])\s*[.,;:]+", r"\1", t)
+    for mal in (":.", ",.", ";.", ":,", ",;"):
+        t = t.replace(mal, mal[-1])
+    return re.sub(r"\s+", " ", t).strip()
+
+
+CONECTORES_TITULO = {"de", "del", "la", "el", "los", "las", "en", "y", "para", "por", "con"}
+
+
+def _quitar_titulo(frase):
+    """Separa un titulo pegado al principio: 'Nacimiento de Perseo Pertrechado con...' ->
+    'Pertrechado con...'. Exige un prefijo de 3+ palabras con conector, asi no rompe
+    nombres propios como 'La Revolucion Francesa ocurrio...'."""
+    palabras = frase.split()
+    for i in range(3, min(len(palabras) - 1, 7)):
+        if not (palabras[i][:1].isupper() and palabras[i + 1][:1].islower()
+                and palabras[i - 1][:1].isupper()):
+            continue
+        prefijo = [p.lower() for p in palabras[:i]]
+        if any(p in CONECTORES_TITULO for p in prefijo):
+            return " ".join(palabras[i:])
+    return frase
+
+
+def _titulo_limpio(titulo):
+    t = _limpio_tavily(titulo)
+    return re.split(r"\s+[-|\u2013]\s+", t, 1)[0].strip() or t
+
+
+def _datos_tavily(consulta, datos, max_oraciones=4, max_palabras=24):
+    """Adapta la respuesta de Tavily al formato que usan los guionistas."""
+    resultados = datos.get("results") or []
+    if not resultados:
+        return None
+    def _lineas(texto):
+        """Limpia y separa en oraciones; asi no pega el titulo del articulo con el texto."""
+        salida = []
+        for linea in str(texto or "").splitlines():
+            c = _limpio_tavily(linea)
+            if re.match(r"^(title|titulo|título|fuente|source|autor|author)\s*:", c, re.I):
+                continue
+            if "|" in c:
+                continue
+            for frase in oraciones(c):
+                frase = _quitar_titulo(frase).rstrip(":;, ")
+                if len(frase) <= 20 or not frase[:1].isupper() or len(frase.split()) < 5:
+                    continue
+                ultima = re.sub(r"[^A-Za-zÁÉÍÓÚÑáéíóúñ]", "", frase.split()[-1]).lower()
+                if ultima in FINALES:      # "... la fotosintesis es." -> frase cortada
+                    continue
+                salida.append(frase if frase[-1] in ".!?" else frase + ".")
+        return salida
+
+    answer = " ".join(_lineas(datos.get("answer") or ""))
+    titulo, url, fuentes, textos = "", "", [], []
+    for r in resultados:
+        u = (r.get("url") or "").strip()
+        if u and u not in fuentes:
+            fuentes.append(u)
+        if not url and u:
+            url = u
+        if not titulo and (r.get("title") or "").strip():
+            titulo = _titulo_limpio(r["title"])
+        textos += _lineas(r.get("content") or "")
+    cuerpo = " ".join(([answer] if answer else []) + textos)
+    frases = []
+    for o in oraciones(cuerpo):
+        f = recortar(o, max_palabras)
+        if f and f not in frases:
+            frases.append(f)
+    buenas = [f for f in frases if _sirve(f, consulta)]
+    elegidas = (buenas or frases)[:max_oraciones]
+    if len(elegidas) < 2:
+        return None
+    elegidas.sort(key=lambda f: -_peso(f, consulta))
+    descripcion = (answer or (textos[0] if textos else ""))[:300]
+    return {"titulo": titulo or consulta, "descripcion": descripcion,
+            "oraciones": elegidas, "url": url, "fuentes": fuentes[:5],
+            "relato": [], "proveedor": "tavily"}
+
+
+def _buscar_tavily(consulta, max_oraciones=4, max_palabras=24):
+    datos = _tavily(consulta)
+    if not datos:
+        return None
+    try:
+        return _datos_tavily(consulta, datos, max_oraciones, max_palabras)
+    except Exception:
+        return None
 
 
 def _get(url, intentos=3):
@@ -242,6 +415,14 @@ def buscar(consulta, max_oraciones=4, max_palabras=24):
     por lo que aportan al tema (asi el guion no arranca con 'Su recuerdo aun permanece...')."""
     if consulta in _CACHE:
         return _CACHE[consulta]
+    if PROVEEDOR_INVESTIGAR in ("auto", "tavily") and tavily_disponible():
+        datos_tv = _buscar_tavily(consulta, max_oraciones, max_palabras)
+        if datos_tv:
+            _CACHE[consulta] = datos_tv
+            return datos_tv
+        if PROVEEDOR_INVESTIGAR == "tavily":
+            _CACHE[consulta] = None
+            return None
     simple = consulta_simple(consulta)
     titulos = []
     for q in (consulta, simple):
@@ -305,7 +486,8 @@ def buscar(consulta, max_oraciones=4, max_palabras=24):
     except Exception:
         relatos = []
     datos = dict(principal, oraciones=elegidas[:max_oraciones], relato=relatos,
-                 fuentes=[a[1].get("url") for a in articulos if a[1].get("url")])
+                 fuentes=[a[1].get("url") for a in articulos if a[1].get("url")],
+                 proveedor="wikipedia")
     _CACHE[consulta] = datos
     return datos
 
