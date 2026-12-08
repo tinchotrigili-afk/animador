@@ -65,25 +65,41 @@ def _tvly_path():
     return None
 
 
-def _bun_dirs():
-    """Carpetas donde puede estar el runtime de bun (el CLI tvly lo necesita)."""
-    dirs = []
+def _bun_exe():
+    """Ruta al runtime de bun (el CLI tvly lo necesita para arrancar)."""
     f = os.getenv("FREEBUFF_BUN", "")
-    if f:
-        dirs.append(os.path.dirname(f))
+    if f and os.path.isfile(f):
+        return f
     try:
         import shutil as _sh
         en_path = _sh.which("bun")
-        if en_path:
-            dirs.append(os.path.dirname(en_path))
+        if en_path and os.path.isfile(en_path):
+            return en_path
     except Exception:
         pass
+    home = os.path.expanduser("~")
+    for c in (os.path.join(home, ".bun", "bin", "bun.exe"),
+              os.path.join(home, ".bun", "bin", "bun"),
+              os.path.join(home, "AppData", "Local", "Programs", "bun", "bun.exe")):
+        if os.path.isfile(c):
+            return c
+    return ""
+
+
+def _bun_dirs():
+    """Carpetas donde puede estar el runtime de bun."""
+    dirs = []
+    bun = _bun_exe()
+    if bun:
+        dirs.append(os.path.dirname(bun))
     dirs.append(os.path.join(os.path.expanduser("~"), ".bun", "bin"))
     return [d for d in dict.fromkeys(dirs) if d and os.path.isdir(d)]
 
 
 def tavily_disponible():
-    return bool(TAVILY_KEY) or bool(_tvly_path())
+    if TAVILY_KEY:
+        return True
+    return bool(_tvly_path() and _bun_exe())
 
 
 def proveedor():
